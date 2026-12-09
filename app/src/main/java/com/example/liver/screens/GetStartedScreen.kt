@@ -25,9 +25,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.liver.ui.theme.LiverCream
 import com.example.liver.ui.theme.LiverOrange
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import com.example.liver.R
+import androidx.compose.foundation.layout.size
 
 @Composable
-fun SplashScreen(
+fun GetStartedScreen(
     onLoginClick: () -> Unit,
     onRegisterClick: () -> Unit
 ) {
@@ -44,6 +49,17 @@ fun SplashScreen(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
 
+            // Logo
+            Image(
+                painter = painterResource(id = R.drawable.liver_logo),
+                contentDescription = "Liver donor logo",
+                modifier = Modifier.size(300.dp),
+                contentScale = ContentScale.Fit
+            )
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Introductory text box
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(28.dp),
@@ -63,13 +79,13 @@ fun SplashScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
+            // Register and Login buttons
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-
                 OutlinedButton(
                     onClick = onRegisterClick,
                     modifier = Modifier

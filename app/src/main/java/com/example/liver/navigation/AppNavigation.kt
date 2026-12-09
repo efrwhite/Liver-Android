@@ -1,26 +1,33 @@
+
 package com.example.liver.navigation
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import com.example.liver.screens.DonationOptionsScreen
 import com.example.liver.screens.EvaluationProcessScreen
+import com.example.liver.screens.ExpectationsScreen
+import com.example.liver.screens.GetStartedScreen
 import com.example.liver.screens.HomeScreen
+import com.example.liver.screens.LaunchSplashScreen
 import com.example.liver.screens.LoginScreen
 import com.example.liver.screens.PrivacyScreen
 import com.example.liver.screens.RegisterScreen
-import com.example.liver.screens.SplashScreen
 
 private enum class AppScreen {
     Splash,
+    GetStarted,
     Login,
     Register,
     Home,
     DonationOptions,
     EvaluationProcess,
+    Expectations,
     Privacy
 }
 
@@ -31,10 +38,22 @@ fun AppNavigation() {
         mutableStateOf(AppScreen.Splash)
     }
 
+    // Automatically move from the logo screen to Get Started.
+    LaunchedEffect(currentScreen) {
+        if (currentScreen == AppScreen.Splash) {
+            delay(1500)
+            currentScreen = AppScreen.GetStarted
+        }
+    }
+
     when (currentScreen) {
 
         AppScreen.Splash -> {
-            SplashScreen(
+            LaunchSplashScreen()
+        }
+
+        AppScreen.GetStarted -> {
+            GetStartedScreen(
                 onLoginClick = {
                     currentScreen = AppScreen.Login
                 },
@@ -46,9 +65,8 @@ fun AppNavigation() {
 
         AppScreen.Login -> {
             BackHandler {
-                currentScreen = AppScreen.Splash
+                currentScreen = AppScreen.GetStarted
             }
-
             LoginScreen(
                 onLoginSuccess = {
                     currentScreen = AppScreen.Home
@@ -58,17 +76,15 @@ fun AppNavigation() {
 
         AppScreen.Register -> {
             BackHandler {
-                currentScreen = AppScreen.Splash
+                currentScreen = AppScreen.GetStarted
             }
-
             RegisterScreen()
         }
 
         AppScreen.Home -> {
             BackHandler {
-                currentScreen = AppScreen.Splash
+                currentScreen = AppScreen.GetStarted
             }
-
             HomeScreen(
                 onLearnAboutProcessClick = {
                     currentScreen = AppScreen.DonationOptions
@@ -83,7 +99,6 @@ fun AppNavigation() {
             BackHandler {
                 currentScreen = AppScreen.Home
             }
-
             DonationOptionsScreen(
                 onHomeClick = {
                     currentScreen = AppScreen.Home
@@ -98,8 +113,18 @@ fun AppNavigation() {
             BackHandler {
                 currentScreen = AppScreen.DonationOptions
             }
-
             EvaluationProcessScreen(
+                onNextClick = {
+                    currentScreen = AppScreen.Expectations
+                }
+            )
+        }
+
+        AppScreen.Expectations -> {
+            BackHandler {
+                currentScreen = AppScreen.EvaluationProcess
+            }
+            ExpectationsScreen(
                 onNextClick = {
                     currentScreen = AppScreen.Privacy
                 }
@@ -108,9 +133,8 @@ fun AppNavigation() {
 
         AppScreen.Privacy -> {
             BackHandler {
-                currentScreen = AppScreen.EvaluationProcess
+                currentScreen = AppScreen.Expectations
             }
-
             PrivacyScreen(
                 onNextClick = {
                     currentScreen = AppScreen.Home
